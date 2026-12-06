@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="pulse" aria-hidden="true"><span></span></div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="sub">Every protocol that records no token and could plausibly launch one — ranked by what that token would be worth on today's record, with a farm plan for each.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="model" id="model"></section>
+
+<section class="controls">
+  <input id="q" type="search" placeholder="Search protocol, category, chain…" aria-label="Search">
+  <div class="chips" id="tiers" role="group" aria-label="Tier filter"></div>
+  <select id="cat" aria-label="Category filter"></select>
+  <select id="sort" aria-label="Sort">
+    <option value="rank">Sort: implied value</option>
+    <option value="readiness">Sort: launch readiness</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="growth">Sort: 7d growth</option>
+    <option value="pool">Sort: scenario $ per $1k farmed</option>
+  </select>
+  <span class="count" id="count"></span>
+</section>
+
+<main>
+  <div class="board-wrap">
+    <table>
+      <thead><tr>
+        <th>#</th><th>Protocol</th><th>Tier</th><th class="num">TVL</th><th class="num">7d</th>
+        <th class="num">Implied value</th><th class="num">Range</th><th class="num">Ready</th><th></th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <button id="more" type="button">Show more</button>
+  </div>
+  <aside id="detail" aria-live="polite"></aside>
+</main>
+
+<section class="panels">
+  <div class="panel" id="comps"></div>
+  <div class="panel" id="aside-panel"></div>
+</section>
+
+<footer id="foot"></footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
